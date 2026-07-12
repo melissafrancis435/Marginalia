@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Marginalia — Your Cozy Digital Library</title>
+<meta name="description" content="Discover books, browse by genre, save reads for later, track your reading progress, and chat with an AI reading companion." />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+
+
+  <div id="preloader" class="preloader" role="status" aria-live="polite" aria-label="Loading Marginalia">
+  <svg class="preloader-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <path class="draw" d="M12 7v14"></path>
+    <path class="draw" d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"></path>
+  </svg>
+  <span class="preloader-label">Marginalia</span>
+  <div class="preloader-bar"><span></span></div>
+</div>
+<script src="preloader.js"></script>
+
+<header class="site-header">
+  <nav class="nav">
+    <a href="index.html" class="brand">
+      <span class="brand-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v14"></path><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"></path></svg>
+      </span>
+      <span class="brand-name">Marginalia</span>
+    </a>
+
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html#home" class="active">Home</a></li>
+      <li><a href="index.html#browse">Browse</a></li>
+      <li><a href="readlater.html">Read Later</a></li>
+      <li><a href="companion.html">AI Companion</a></li>
+    </ul>
+
+    <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">
+      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16"></path><path d="M4 12h16"></path><path d="M4 19h16"></path></svg>
+    </button>
+  </nav>
+</header>
+
+<main>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-overlay"></div>
+    <div class="hero-motif" aria-hidden="true">
+      <svg class="m1" viewBox="0 0 64 64"><path d="M32 12c-6-4-14-4-20 0v34c6-4 14-4 20 0 6-4 14-4 20 0V12c-6-4-14-4-20 0Z"></path><path d="M32 12v34"></path></svg>
+      <svg class="m2" viewBox="0 0 64 64"><rect x="10" y="14" width="10" height="36" rx="1"></rect><rect x="22" y="10" width="10" height="40" rx="1"></rect><rect x="34" y="18" width="10" height="32" rx="1"></rect><line x1="8" y1="52" x2="46" y2="52"></line></svg>
+      <svg class="m3" viewBox="0 0 64 64"><path d="M32 12c-6-4-14-4-20 0v34c6-4 14-4 20 0 6-4 14-4 20 0V12c-6-4-14-4-20 0Z"></path><path d="M32 12v34"></path></svg>
+      <svg class="m4" viewBox="0 0 64 64"><rect x="14" y="12" width="36" height="44" rx="2"></rect><line x1="22" y1="24" x2="42" y2="24"></line><line x1="22" y1="32" x2="42" y2="32"></line><line x1="22" y1="40" x2="36" y2="40"></line></svg>
+      <svg class="m5" viewBox="0 0 64 64"><circle cx="32" cy="20" r="10"></circle><path d="M14 54c0-10 8-18 18-18s18 8 18 18"></path></svg>
+    </div>
+    <div class="hero-inner">
+      <span class="pill">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"></path></svg>
+        Your cozy digital library
+      </span>
+      <h1>Find your next favorite book</h1>
+      <p>Search millions of titles from Open Library, browse by genre, save reads for later, and track your progress.</p>
+
+      <form class="search-form" id="searchForm">
+        <div class="search-field">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="search-icon"><path d="m21 21-4.34-4.34"></path><circle cx="11" cy="11" r="8"></circle></svg>
+          <input type="search" id="searchInput" placeholder="Search by title, author, or keyword..." aria-label="Search books" />
+        </div>
+        <button type="submit">Search</button>
+      </form>
+
+      <p class="hero-sub">Not sure what to read? <a href="companion.html">Ask the AI companion</a></p>
+    </div>
+    
+  </section>
+
+  <!-- GENRES -->
+  <section class="genres" id="browse">
+    <div class="section-head center">
+      <h2>Browse by genre</h2>
+      <p>Nothing in mind? Pick a mood and let the shelves surprise you.</p>
+    </div>
+    <div class="genre-pills" id="genrePills">
+      <button type="button" class="genre-pill active" data-genre="all">All</button>
+      <button type="button" class="genre-pill" data-genre="fantasy">Fantasy</button>
+      <button type="button" class="genre-pill" data-genre="scifi">Science Fiction</button>
+      <button type="button" class="genre-pill" data-genre="mystery">Mystery</button>
+      <button type="button" class="genre-pill" data-genre="romance">Romance</button>
+      <button type="button" class="genre-pill" data-genre="thriller">Thriller</button>
+      <button type="button" class="genre-pill" data-genre="horror">Horror</button>
+      <button type="button" class="genre-pill" data-genre="historical">Historical</button>
+      <button type="button" class="genre-pill" data-genre="biography">Biography</button>
+      <button type="button" class="genre-pill" data-genre="poetry">Poetry</button>
+      <button type="button" class="genre-pill" data-genre="philosophy">Philosophy</button>
+      <button type="button" class="genre-pill" data-genre="adventure">Adventure</button>
+      <button type="button" class="genre-pill" data-genre="classics">Classics</button>
+    </div>
+  </section>
+
+  <!-- COLLECTION -->
+  <section class="collection" id="collection">
+    <div class="section-head split">
+      <h2 id="collectionTitle">Popular right now</h2>
+      <div class="tab-group" id="tabGroup">
+        <button type="button" class="tab active" data-tab="all">All</button>
+        <button type="button" class="tab" data-tab="short">Short Reads</button>
+        <button type="button" class="tab" data-tab="epic">Epic Reads</button>
+      </div>
+    </div>
+    <div class="book-grid" id="bookGrid">
+      <p class="empty-state">Loading books…</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a href="index.html" class="brand">
+        <span class="brand-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v14"></path><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"></path></svg>
+        </span>
+        <span class="brand-name">Marginalia</span>
+      </a>
+      <p>A cozy corner of the internet to discover your next great read, keep track of your shelf, and find company along the way.</p>
+    </div>
+
+    <div class="footer-cols">
+      <div>
+        <h3>Explore</h3>
+        <ul>
+          <li><a href="index.html#home">Home</a></li>
+          <li><a href="index.html#browse">Browse genres</a></li>
+          <li><a href="index.html#collection">Popular reads</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Your Library</h3>
+        <ul>
+          <li><a href="readlater.html">Read Later</a></li>
+          <li><a href="companion.html">AI Companion</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>About</h3>
+        <ul>
+          <li><a href="https://openlibrary.org" target="_blank" rel="noopener">Powered by Open Library</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>&copy; <span id="year"></span> Marginalia. Made for readers.</p>
+    <p>Book data from Open Library.</p>
+  </div>
+</footer>
+
+<!-- BOOK DETAIL MODAL -->
+<div class="modal-backdrop" id="modalBackdrop">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <button class="modal-close" id="modalClose" aria-label="Close">
+      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
+    </button>
+    <div class="modal-body" id="modalBody">
+      <!-- injected by app.js -->
+    </div>
+  </div>
+</div>
+
+<script src="api.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

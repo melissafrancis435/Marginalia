@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>AI Companion — Marginalia</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+
+
+<div id="preloader" class="preloader" role="status" aria-live="polite" aria-label="Loading Marginalia">
+  <svg class="preloader-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <path class="draw" d="M12 7v14"></path>
+    <path class="draw" d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"></path>
+  </svg>
+  <span class="preloader-label">Marginalia</span>
+  <div class="preloader-bar"><span></span></div>
+</div>
+<script src="preloader.js"></script>
+
+<header class="site-header">
+  <nav class="nav">
+    <a href="index.html" class="brand">
+      <span class="brand-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v14"></path><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"></path></svg>
+      </span>
+      <span class="brand-name">Marginalia</span>
+    </a>
+
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html#home">Home</a></li>
+      <li><a href="index.html#browse">Browse</a></li>
+      <li><a href="readlater.html">Read Later</a></li>
+      <li><a href="companion.html" class="active">AI Companion</a></li>
+    </ul>
+
+    <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">
+      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16"></path><path d="M4 12h16"></path><path d="M4 19h16"></path></svg>
+    </button>
+  </nav>
+</header>
+
+<main>
+  <section class="page-head">
+    <div class="section-head center">
+      <h2>AI Reading Companion</h2>
+      <p>Tell it a mood, a genre, or a book you loved — it'll pull real suggestions from the library.</p>
+    </div>
+  </section>
+
+  <section class="panel companion standalone">
+    <div class="chat-window">
+      <div class="chat-log" id="chatLog">
+        <div class="chat-msg bot">Hi! I'm your reading companion. What kind of story are you in the mood for tonight? Try words like "cozy", "mystery", "fantasy", or "short read".</div>
+      </div>
+      <form class="chat-form" id="chatForm">
+        <input type="text" id="chatInput" placeholder="e.g. something cozy with a slow-burn mystery" autocomplete="off" />
+        <button type="submit">Send</button>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a href="index.html" class="brand">
+        <span class="brand-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v14"></path><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"></path></svg>
+        </span>
+        <span class="brand-name">Marginalia</span>
+      </a>
+      <p>A cozy corner of the internet to discover your next great read, keep track of your shelf, and find company along the way.</p>
+    </div>
+
+    <div class="footer-cols">
+      <div>
+        <h3>Explore</h3>
+        <ul>
+          <li><a href="index.html#home">Home</a></li>
+          <li><a href="index.html#browse">Browse genres</a></li>
+          <li><a href="index.html#collection">Popular reads</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Your Library</h3>
+        <ul>
+          <li><a href="readlater.html">Read Later</a></li>
+          <li><a href="companion.html">AI Companion</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>About</h3>
+        <ul>
+          <li><a href="https://openlibrary.org" target="_blank" rel="noopener">Powered by Open Library</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>&copy; <span id="year"></span> Marginalia. Made for readers.</p>
+    <p>Book data from Open Library.</p>
+  </div>
+</footer>
+
+
+<script src="api.js"></script>
+<script src="companion.js"></script>
+</body>
+</html>
